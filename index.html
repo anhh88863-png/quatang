@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💗 Một điều muốn nói với em</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --pink: #ff4f91;
+      --pink-light: #ffb6d5;
+      --pink-soft: #fff0f6;
+      --purple: #9b5de5;
+      --text: #44263a;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 10%, #ffd6e8 0, transparent 30%),
+        radial-gradient(circle at 90% 20%, #ead8ff 0, transparent 30%),
+        linear-gradient(135deg, #fff7fb, #fff0f7 45%, #f7efff);
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: none;
+      position: relative;
+      padding: 40px 20px;
+      align-items: center;
+      justify-content: center;
+      animation: pageIn .7s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container {
+      width: min(920px, 100%);
+      text-align: center;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, .58);
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow:
+        0 25px 70px rgba(172, 70, 125, .14),
+        inset 0 1px 0 rgba(255, 255, 255, .8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 32px;
+      padding: 45px 35px;
+    }
+
+    .emoji-title {
+      font-size: 64px;
+      margin-bottom: 15px;
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 60px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, #ff3f88, #a855f7);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: clamp(28px, 5vw, 44px);
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #754d64;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .btn-row {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 700;
+      transition: .25s ease;
+      box-shadow: 0 10px 25px rgba(255, 79, 145, .2);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, #ff4f91, #c34dff);
+    }
+
+    .btn-secondary {
+      color: #a73b70;
+      background: white;
+    }
+
+    .btn-success {
+      color: white;
+      background: linear-gradient(135deg, #ff4f91, #ff1493);
+      box-shadow: 0 12px 35px rgba(255, 20, 147, .3);
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,.4);
+      z-index: 1000;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #ff4f91, #a855f7);
+      transition: .5s ease;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: heartFloat linear forwards;
+      opacity: .7;
+    }
+
+    @keyframes heartFloat {
+      from {
+        transform: translateY(20vh) scale(.5) rotate(0);
+        opacity: 0;
+      }
+      15% { opacity: .8; }
+      to {
+        transform: translateY(-110vh) scale(1.3) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Page 2 */
+    .message-card {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .typing {
+      min-height: 145px;
+      margin-top: 20px;
+      font-size: 20px;
+      line-height: 2;
+    }
+
+    .cursor {
+      animation: blink .7s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Page 3 */
+    .memory-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .memory {
+      min-height: 210px;
+      padding: 20px;
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(255,228,241,.7));
+      border: 1px solid white;
+      transition: .3s;
+    }
+
+    .memory:hover {
+      transform: translateY(-8px) rotate(1deg);
+    }
+
+    .memory .icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .memory h3 {
+      color: #c13e79;
+      margin-bottom: 7px;
+    }
+
+    /* Page 4 */
+    .question {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      color: #c52e72;
+      margin: 20px 0;
+    }
+
+    .plead {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .choice-area {
+      height: 150px;
+      position: relative;
+      margin-top: 15px;
+    }
+
+    #noBtn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(75px);
+      transition: .15s ease;
+    }
+
+    #yesBtn {
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Victory */
+    #victory {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, #fff0f8 0%, #ffe0ef 45%, #dcbaff 100%);
+    }
+
+    .victory-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    .big-heart {
+      font-size: 110px;
+      animation: heartbeat 1.1s infinite;
+      filter: drop-shadow(0 15px 20px rgba(255, 20, 147, .3));
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+
+    .victory-title {
+      font-size: clamp(40px, 8vw, 76px);
+      margin-top: 10px;
+    }
+
+    .firework {
+      position: fixed;
+      pointer-events: none;
+      font-size: 24px;
+      z-index: 2;
+      animation: explode 2.5s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: translate(0,0) scale(.2);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(1.5) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 500;
+      display: flex;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.65);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 35px rgba(120,50,100,.12);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: #e5b7cb;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 20px;
+      background: #ff4f91;
+    }
+
+    .back {
+      margin-top: 20px;
+      font-size: 14px;
+      background: transparent;
+      border: none;
+      color: #a34c78;
+      cursor: pointer;
+    }
+
+    @media (max-width: 650px) {
+      .page {
+        padding: 25px 14px 80px;
+      }
+
+      .glass {
+        padding: 32px 20px;
+        border-radius: 25px;
+      }
+
+      .emoji-title {
+        font-size: 48px;
+      }
+
+      .memory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .memory {
+        min-height: 150px;
+      }
+
+      .choice-area {
+        height: 180px;
+      }
+
+      #noBtn {
+        transform: translateX(50px);
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- TRANG 1 -->
+  <section class="page active" id="page1">
+    <div class="container">
+      <div class="glass">
+        <div class="emoji-title">🌷</div>
+
+        <h1>Hey, em ơi...</h1>
+
+        <p class="subtitle">
+          Anh có một điều nhỏ nhỏ muốn nói với em.
+          Không dài đâu, nhưng anh đã suy nghĩ khá lâu rồi. 💗
+        </p>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="nextPage()">
+            Mở ra xem nhé 💌
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 2 -->
+  <section class="page" id="page2">
+    <div class="container">
+      <div class="glass message-card">
+        <div class="emoji-title">💌</div>
+
+        <h2>Anh muốn nói với em...</h2>
+
+        <div class="typing" id="typing"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="nextPage()">
+            Tiếp tục nhé 💗
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 3 -->
+  <section class="page" id="page3">
+    <div class="container">
+      <div class="glass">
+        <div class="emoji-title">📸</div>
+
+        <h2>Những điều anh thích ở em</h2>
+
+        <p>
+          Có thể em không để ý, nhưng có rất nhiều điều ở em
+          khiến anh cứ nhớ mãi.
+        </p>
+
+        <div class="memory-grid">
+          <div class="memory">
+            <div class="icon">😊</div>
+            <h3>Nụ cười</h3>
+            <p>Mỗi lần em cười là mọi thứ xung quanh như dịu lại.</p>
+          </div>
+
+          <div class="memory">
+            <div class="icon">✨</div>
+            <h3>Cách em quan tâm</h3>
+            <p>Những điều nhỏ xíu em làm đôi khi lại khiến anh vui cả ngày.</p>
+          </div>
+
+          <div class="memory">
+            <div class="icon">💗</div>
+            <h3>Là chính em</h3>
+            <p>Không cần hoàn hảo. Anh thích em vì em là em.</p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="nextPage()">
+            Có một câu hỏi dành cho em... 🥺
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG 4 -->
+  <section class="page" id="page4">
+    <div class="container">
+      <div class="glass">
+        <div class="emoji-title">🥺</div>
+
+        <p class="plead">
+          Anh đã suy nghĩ rất lâu mới dám hỏi...
+        </p>
+
+        <div class="question">
+          Làm người yêu anh nhé? 💗
+        </div>
+
+        <p>
+          Anh không hứa sẽ hoàn hảo,<br>
+          nhưng anh hứa sẽ luôn cố gắng để em cảm thấy được yêu thương.
+        </p>
+
+        <div class="choice-area">
+          <button
+            class="btn btn-success"
+            id="yesBtn"
+            onclick="sayYes()"
+          >
+            💗 Đồng ý
+          </button>
+
+          <button
+            class="btn btn-secondary"
+            id="noBtn"
+            onmouseenter="runAway()"
+            ontouchstart="runAway()"
+          >
+            Để em suy nghĩ 😌
+          </button>
+        </div>
+
+        <button class="back" onclick="goPage(3)">
+          ← Xem lại từ đầu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANG CHIẾN THẮNG -->
+  <section class="page" id="victory">
+    <div class="container victory-content">
+      <div class="glass">
+        <div class="big-heart">💖</div>
+
+        <h1 class="victory-title">
+          Yayyyy! 🥰
+        </h1>
+
+        <p style="font-size:22px;">
+          Vậy từ hôm nay,<br>
+          mình chính thức là của nhau nhé! 💗
+        </p>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="restart()">
+            🔄 Xem lại từ đầu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <div class="nav" id="nav">
+    <button class="dot active" onclick="goPage(1)"></button>
+    <button class="dot" onclick="goPage(2)"></button>
+    <button class="dot" onclick="goPage(3)"></button>
+    <button class="dot" onclick="goPage(4)"></button>
+  </div>
+
+  <script>
+    let currentPage = 1;
+
+    const typingText =
+      "Anh không biết từ lúc nào, nhưng em đã trở thành một người rất đặc biệt với anh. " +
+      "Anh thích những lúc được nói chuyện với em, thích cách em cười, cách em quan tâm " +
+      "và cả những điều rất nhỏ mà có lẽ chính em cũng không để ý. " +
+      "Nên hôm nay anh muốn lấy hết can đảm để hỏi em một điều...";
+
+    function showPage(number) {
+      document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+      });
+
+      const page = document.getElementById(
+        number === 5 ? "victory" : "page" + number
+      );
+
+      page.classList.add("active");
+
+      currentPage = number;
+
+      const progress =
+        number === 5 ? 100 : (number / 4) * 100;
+
+      document.getElementById("progressBar").style.width =
+        progress + "%";
+
+      document.querySelectorAll(".dot").forEach((dot, index) => {
+        dot.classList.toggle(
+          "active",
+          index + 1 === number
+        );
+      });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      if (number === 2) {
+        startTyping();
+      }
+    }
+
+    function nextPage() {
+      if (currentPage < 4) {
+        showPage(currentPage + 1);
+      }
+    }
+
+    function goPage(number) {
+      showPage(number);
+    }
+
+    let typingStarted = false;
+
+    function startTyping() {
+      if (typingStarted) return;
+
+      typingStarted = true;
+
+      const element = document.getElementById("typing");
+      let index = 0;
+
+      function type() {
+        if (index < typingText.length) {
+          element.innerHTML =
+            typingText.substring(0, index + 1) +
+            '<span class="cursor">|</span>';
+
+          index++;
+          setTimeout(type, 35);
+        } else {
+          element.innerHTML =
+            typingText +
+            '<span class="cursor">|</span>';
+        }
+      }
+
+      type();
+    }
+
+    function runAway() {
+      const btn = document.getElementById("noBtn");
+      const area = document.querySelector(".choice-area");
+
+      const maxX = Math.max(
+        10,
+        area.clientWidth - btn.offsetWidth - 10
+      );
+
+      const maxY = Math.max(
+        10,
+        area.clientHeight - btn.offsetHeight - 10
+      );
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+      btn.style.transform = "none";
+
+      createHeart(
+        window.innerWidth / 2,
+        window.innerHeight / 2
+      );
+    }
+
+    function sayYes() {
+      showPage(5);
+
+      // Bắn pháo hoa liên tục
+      for (let i = 0; i < 90; i++) {
+        setTimeout(() => {
+          createFirework();
+        }, i * 35);
+      }
+
+      // Tim bay
+      for (let i = 0; i < 45; i++) {
+        setTimeout(() => {
+          createHeart(
+            Math.random() * window.innerWidth,
+            window.innerHeight
+          );
+        }, i * 70);
+      }
+    }
+
+    function createFirework() {
+      const centerX =
+        Math.random() * window.innerWidth;
+      const centerY =
+        Math.random() * window.innerHeight * .65;
+
+      const colors = [
+        "💗",
+        "💖",
+        "💕",
+        "💘",
+        "💝",
+        "✨",
+        "🌸"
+      ];
+
+      for (let i = 0; i < 10; i++) {
+        const firework =
+          document.createElement("div");
+
+        firework.className = "firework";
+        firework.textContent =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        firework.style.left = centerX + "px";
+        firework.style.top = centerY + "px";
+
+        const angle =
+          (Math.PI * 2 * i) / 10;
+
+        const distance =
+          60 + Math.random() * 130;
+
+        firework.style.setProperty(
+          "--x",
+          Math.cos(angle) * distance + "px"
+        );
+
+        firework.style.setProperty(
+          "--y",
+          Math.sin(angle) * distance + "px"
+        );
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => {
+          firework.remove();
+        }, 2600);
+      }
+    }
+
+    function createHeart(x, y) {
+      const heart =
+        document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = [
+        "💗",
+        "💖",
+        "💕",
+        "💘",
+        "💝"
+      ];
+
+      heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left = x + "px";
+      heart.style.top = y + "px";
+
+      heart.style.fontSize =
+        14 + Math.random() * 25 + "px";
+
+      heart.style.animationDuration =
+        3 + Math.random() * 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7500);
+    }
+
+    function restart() {
+      typingStarted = false;
+
+      const noBtn =
+        document.getElementById("noBtn");
+
+      noBtn.style.left = "50%";
+      noBtn.style.top = "auto";
+      noBtn.style.transform =
+        "translateX(75px)";
+
+      showPage(1);
+    }
+
+    // Tim nền ngẫu nhiên
+    setInterval(() => {
+      if (Math.random() > .35) {
+        createHeart(
+          Math.random() * window.innerWidth,
+          window.innerHeight + 30
+        );
+      }
+    }, 900);
+
+    // Hỗ trợ phím mũi tên
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") {
+        if (currentPage < 4) nextPage();
+      }
+
+      if (e.key === "ArrowLeft") {
+        if (currentPage > 1 && currentPage <= 4) {
+          goPage(currentPage - 1);
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
